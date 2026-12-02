@@ -1,0 +1,81 @@
+from aiogram import Router
+import sqlite3
+
+router = Router()
+
+def connect():
+    conn = sqlite3.connect("DataBase1.db")
+    return conn
+
+def createTableUser():
+    conn = connect()
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_name TEXT NOT NULL,
+            user_number INTEGER NOT NULL,
+            user_place TEXT NOT NULL,
+            user_unique_number INTEGER NOT NULL UNIQUE
+        )
+    """)
+    conn.commit()
+    conn.close()
+    print("Table was created successfully")
+createTableUser()
+
+def createTableFood():
+    conn = connect()
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS foods (
+            food_user_id INTEGER NOT NULL,
+            food_name TEXT NOT NULL,
+            food_price INTEGER NOT NULL,
+            food_quantity INTEGER NOT NULL,
+            food_total_price INTEGER NOT NULL,
+            PRIMARY KEY(food_user_id, food_name)
+            FOREIGN KEY (food_user_id) REFERENCES users(user_id) ON DELETE RESTRICT
+        )
+    """)
+    conn.commit()
+    conn.close()
+    print("Table was created successfully")
+createTableFood()
+
+def createTableDrink():
+    conn = connect()
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS drinks (
+            drink_user_id INTEGER NOT NULL,
+            drink_name TEXT NOT NULL,
+            drink_price INTEGER NOT NULL,
+            drink_quantity INTEGER NOT NULL,
+            drink_total_price INTEGER NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+    print("Table was created successfully")
+createTableDrink()
+
+def createTableOrder():
+    conn = connect()
+    cursor = conn.cursor()
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS orders (
+        order_user_id INTEGER NOT NULL,
+        order_food_name TEXT NOT NULL,
+        order_food_quantity INTEGER NOT NULL,
+        order_food_total_price INTEGER NOT NULL,
+        order_drink_name TEXT NOT NULL,
+        order_drink_quantity INTEGER NOT NULL,
+        order_drink_total_price INTEGER NOT NULL,
+        order_total_cost INTEGER NOT NULL,
+        order_place TEXT NOT NULL
+    )""")
+    conn.commit()
+    conn.close()
+    print("Table was created successfully")
+createTableOrder()

@@ -41,19 +41,20 @@ def insertData(order_food_name, order_food_price):
     cursor = conn.cursor()
 
     cursor.execute("""
-        INSERT INTO orders(
-            order_food_name,
-            order_food_price,
-            order_food_quantity,
-            order_food_total_price
-        )
-        VALUES (?, ?, 1, ?)
+        UPDATE orders
+        SET
+            order_food_name = ?,
+            order_food_price = ?,
+            order_food_quantity = COALESCE(order_food_quantity, 0) + 1,
+            order_food_total_price =
+                ? * (COALESCE(order_food_quantity, 0) + 1)
 
-        ON CONFLICT(order_user_id)
-        DO UPDATE SET
-            food_quantity = food_quantity + 1,
-            food_total_price = food_price * (food_quantity + 1)
+        WHERE rowid = (
+            SELECT MAX(rowid)
+            FROM orders
+        )
     """, (order_food_name, order_food_price, order_food_price))
+
     conn.commit()
     conn.close()
 

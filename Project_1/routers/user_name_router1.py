@@ -22,6 +22,7 @@ async def start(message: Message, state: FSMContext):
                              resize_keyboard=True
                          ))
     await message.answer("Также прошу писать ваше имя, место проживание и номер телефона в отдельных сообщениях")
+    await message.answer("Вы имеете право только заказывать один вид пиццы и напитка (извините)")
     await message.answer("Хочу упомянуть то что заказ, еду или напиток отменить нельзя!")
     await state.set_state(User.username)
 

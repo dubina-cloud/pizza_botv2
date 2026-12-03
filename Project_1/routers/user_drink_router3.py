@@ -36,16 +36,26 @@ async def pizza_c(callback: CallbackQuery):
     await callback.message.answer("Вы выбрали кока кола с кокосами")
     insertData("Кока кола_кокос",1000)
 
-def insertData( drink_name, drink_price):
+def insertData(order_drink_name, order_drink_price):
     conn = connect()
     cursor = conn.cursor()
+
     cursor.execute("""
-    INSERT INTO orders(order_drink_name, order_drink_price, order_drink_quantity, order_drink_total_price)
-    VALUES ( ?, ?, 1, ?)
-    ON CONFLICT(order_user_id)
-    DO UPDATE SET order_drink_quantity = order_drink_quantity + 1,
-    order_food_total_price = order_drink_price * (order_drink_quantity + 1)
-    """, (drink_name, drink_price, drink_price))
+        UPDATE orders
+        SET
+            order_drink_name = ?,
+            order_drink_price = ?,
+            order_drink_quantity = COALESCE(order_drink_quantity, 0) + 1,
+            order_drink_total_price =
+                ? * (COALESCE(order_drink_quantity, 0) + 1)
+
+        WHERE rowid = (
+            SELECT MAX(rowid)
+            FROM orders
+        )
+    """, (order_drink_name, order_drink_price, order_drink_price))
+
     conn.commit()
     conn.close()
+
 

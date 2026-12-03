@@ -28,6 +28,7 @@ dp.include_router(user_drink)
 dp.include_router(user_order)
 dp.include_router(user)
 
+
 # _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ создание таблиц
 # dp.include_router(sql)
 # _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ удаление таблиц
